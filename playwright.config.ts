@@ -34,10 +34,17 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome'],
+        storageState: './tests/playwright/.auth/user.json'
+      },
+      
+      dependencies: ['setup'],
     },
+    
 
     // {
     //   name: 'firefox',
@@ -70,6 +77,8 @@ export default defineConfig({
     // },
   ],
 
+
+  
   /* Run your local dev server before starting the tests */
   // webServer: {
   //   command: 'npm run start',
